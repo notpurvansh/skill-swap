@@ -1,0 +1,228 @@
+<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><title>Project Report</title></head><body>
+<h1>Skill Swap Platform - Project Report</h1>
+<h2>1. Introduction</h2>
+<p>The <strong>Skill Swap Platform</strong> is a web-based application designed to facilitate the exchange of knowledge and skills between individuals without the involvement of monetary transactions. It connects people who have a specific skill to teach with those who want to learn it, fostering a community of mutual growth and collaborative learning.</p>
+<p>⸻</p>
+<h2>2. Description</h2>
+<p>This project is built using the robust MERN stack (MongoDB, Express.js, React.js, Node.js). It allows users to create profiles, list the skills they are proficient in (Teach), and list the skills they wish to acquire (Learn). The platform&#39;s core engine processes these inputs to find two-way complementary matches and enables users to send and accept connection requests to start their learning journey.</p>
+<p>⸻</p>
+<h2>3. Problem Statement</h2>
+<p>Traditional learning platforms often require expensive subscriptions, courses, or monetary payments to tutors. Additionally, many individuals possess valuable skills but lack the financial resources to learn new ones. There is a need for a decentralized platform where knowledge is the currency, allowing individuals to barter their expertise directly with others.</p>
+<p>⸻</p>
+<h2>4. Scenario / Real-World Use Case</h2>
+<p>Consider two users, Purvansh and Sravani:</p>
+<ul>
+<li><strong>User A: Purvansh</strong> is proficient in Python programming but wants to learn UI/UX Design.</li>
+<li><strong>User B: Sravani</strong> is a professional UI/UX Designer but wants to learn Python for automation.</li>
+</ul>
+<p>Neither wants to pay for expensive courses. They both register on the Skill Swap Platform. The system&#39;s matching algorithm detects that Purvansh&#39;s &quot;Teach&quot; matches Sravani&#39;s &quot;Learn&quot; <strong>AND</strong> Sravani&#39;s &quot;Teach&quot; matches Purvansh&#39;s &quot;Learn&quot;. It presents them as a perfect match on the dashboard, allowing them to connect and exchange knowledge for free.</p>
+<p>⸻</p>
+<h2>5. System Requirements</h2>
+<h3>5.1 Software Requirements</h3>
+<ul>
+<li><strong>Operating System</strong>: Windows, macOS, or Linux</li>
+<li><strong>Frontend Runtime</strong>: Node.js (v18+)</li>
+<li><strong>Frontend Framework</strong>: React.js (via Vite)</li>
+<li><strong>Backend Runtime</strong>: Node.js (v18+)</li>
+<li><strong>Backend Framework</strong>: Express.js</li>
+<li><strong>Database</strong>: MongoDB (Local or MongoDB Atlas)</li>
+<li><strong>Code Editor</strong>: Visual Studio Code</li>
+</ul>
+<h3>5.2 Hardware Requirements</h3>
+<ul>
+<li><strong>Processor</strong>: Intel Core i3 / AMD Ryzen 3 or higher</li>
+<li><strong>RAM</strong>: 4 GB (8 GB recommended for development)</li>
+<li><strong>Storage</strong>: 256 MB free disk space for project files and dependencies</li>
+<li><strong>Network</strong>: Active internet connection for fetching NPM packages</li>
+</ul>
+<p>⸻</p>
+<h2>6. Project Architecture</h2>
+<p>The project follows a modern monolithic repository approach with separated frontend and backend directories, communicating over a REST API.</p>
+<ul>
+<li><strong>Client-Side</strong>: A Single Page Application (SPA) built with React and styled with Tailwind CSS.</li>
+<li><strong>Server-Side</strong>: A RESTful API built with Node.js and Express.js.</li>
+<li><strong>Data Layer</strong>: A NoSQL database using MongoDB, interfaced via Mongoose ODM.</li>
+</ul>
+<p>⸻</p>
+<h2>7. Technical Architecture</h2>
+<p>👉 <strong>Flow: Frontend → Backend → Database</strong></p>
+<ol>
+<li><strong>Frontend (React)</strong>: The user interacts with the UI (e.g., clicking &quot;Find Matches&quot;). An HTTP request is fired using Axios.</li>
+<li><strong>Backend (Express)</strong>: The Express router catches the request at a specific endpoint (e.g., <code>/api/matches/get-matches</code>), passes it through the JWT Authentication Middleware, and hands it to the controller logic.</li>
+<li><strong>Database (MongoDB)</strong>: The Mongoose models execute NoSQL queries to fetch or aggregate data (e.g., finding complementary skills).</li>
+<li><strong>Response</strong>: Data is returned as a JSON object back through the Express layer to the React frontend, which updates the DOM dynamically.</li>
+</ol>
+<p>⸻</p>
+<h2>8. ER Diagram</h2>
+<h3>8.1 Entities</h3>
+<ul>
+<li><code>User</code></li>
+<li><code>Skill</code></li>
+<li><code>Connection</code></li>
+</ul>
+<h3>8.2 Relationships</h3>
+<ul>
+<li>A <strong>User</strong> can have multiple <strong>Skills</strong> (1-to-N).</li>
+<li>A <strong>User</strong> can send or receive multiple <strong>Connections</strong> (1-to-N).</li>
+<li>A <strong>Connection</strong> involves exactly two <strong>Users</strong> (Sender and Receiver).</li>
+</ul>
+<h3>8.3 Attributes</h3>
+<ul>
+<li><strong>User</strong>: name, email, password, bio, timestamps.</li>
+<li><strong>Skill</strong>: skillName, type (teach/learn), timestamps.</li>
+<li><strong>Connection</strong>: matchedSkills (Array), status (pending/accepted/rejected), timestamps.</li>
+</ul>
+<h3>8.4 Primary Keys</h3>
+<ul>
+<li><code>_id</code> (ObjectId generated by MongoDB for User, Skill, and Connection).</li>
+</ul>
+<h3>8.5 Foreign Keys</h3>
+<ul>
+<li><code>userId</code> in Skill (References User <code>_id</code>).</li>
+<li><code>senderId</code> in Connection (References User <code>_id</code>).</li>
+<li><code>receiverId</code> in Connection (References User <code>_id</code>).</li>
+</ul>
+<p>⸻</p>
+<h2>9. Key Features</h2>
+<ul>
+<li><strong>JWT Authentication</strong>: Secure login and registration with encrypted passwords (bcrypt).</li>
+<li><strong>Skill Management</strong>: Add and categorize skills as &quot;teach&quot; or &quot;learn&quot;.</li>
+<li><strong>Two-Way Matching Algorithm</strong>: Dynamically identifies users with complementary needs.</li>
+<li><strong>Connection System</strong>: Send, accept, or reject skill-swap requests.</li>
+<li><strong>Interactive Dashboard</strong>: View incoming requests and active connections at a glance.</li>
+</ul>
+<p>⸻</p>
+<h2>10. Roles and Responsibilities</h2>
+<h3>10.1 User</h3>
+<ul>
+<li>Register and log into the system.</li>
+<li>Manage personal profile and bio.</li>
+<li>Add or remove skills to teach/learn.</li>
+<li>View potential matches.</li>
+<li>Send and respond to connection requests.</li>
+</ul>
+<h3>10.2 Admin</h3>
+<p><em>(Future Scope / Database Level)</em></p>
+<ul>
+<li>Monitor platform activity and usage metrics.</li>
+<li>Moderate user profiles and ban malicious accounts.</li>
+<li>Manage skill taxonomy and categories.</li>
+</ul>
+<p>⸻</p>
+<h2>11. User Flow</h2>
+<h3>11.1 User Flow Diagram</h3>
+<pre><code class="language-mermaid">graph TD;
+    A[Landing/Login Page] --&gt;|Register/Login| B(Dashboard);
+    B --&gt; C{Choose Action};
+    C --&gt;|Manage Skills| D[Add Skills Page];
+    D --&gt; B;
+    C --&gt;|Find Partners| E[Matches Page];
+    E --&gt;|Send Request| B;
+    B --&gt;|Accept Request| F[Active Connection Established];
+</code></pre>
+<h3>11.2 Admin Flow</h3>
+<pre><code class="language-mermaid">graph TD;
+    A[Admin Login] --&gt; B(Admin Dashboard);
+    B --&gt; C[View All Users];
+    B --&gt; D[Manage Global Skills];
+    B --&gt; E[View Platform Analytics];
+</code></pre>
+<p>⸻</p>
+<h2>12. MVC Pattern</h2>
+<p>While Express doesn&#39;t strictly enforce MVC, the backend is structured to follow its principles:</p>
+<h3>12.1 Model Layer</h3>
+<p>Located in <code>backend/models/</code>. Defines the Mongoose schemas (<code>User.js</code>, <code>Skill.js</code>, <code>Connection.js</code>) and handles data validation and database interaction.</p>
+<h3>12.2 View Layer</h3>
+<p>Located in <code>frontend/src/pages/</code> and <code>frontend/src/components/</code>. React components handle the presentation of data and capture user inputs.</p>
+<h3>12.3 Controller Layer</h3>
+<p>Located in <code>backend/routes/</code>. The route handlers process incoming HTTP requests, execute business logic (like the matching algorithm), and return JSON responses.</p>
+<h3>12.4 Advantages of MVC</h3>
+<ul>
+<li><strong>Separation of Concerns</strong>: UI developers can work on React while backend engineers work on APIs independently.</li>
+<li><strong>Maintainability</strong>: Code is organized logically, making bug fixes and feature additions easier.</li>
+<li><strong>Reusability</strong>: Backend APIs can be reused if a mobile app is developed later.</li>
+</ul>
+<p>⸻</p>
+<h2>13. Project Setup and Configuration</h2>
+<h3>13.1 Folder Structure</h3>
+<pre><code class="language-text">skill-swap-platform/
+├── backend/
+│   ├── config/ (db.js)
+│   ├── middleware/ (authMiddleware.js)
+│   ├── models/ (User.js, Skill.js, Connection.js)
+│   ├── routes/ (auth.js, skills.js, matches.js, connections.js)
+│   ├── package.json
+│   └── server.js
+└── frontend/
+    ├── src/
+    │   ├── components/ (Navbar.jsx)
+    │   ├── context/ (AuthContext.jsx)
+    │   ├── pages/ (Auth.jsx, Dashboard.jsx, AddSkills.jsx, Matches.jsx)
+    │   ├── App.jsx
+    │   └── main.jsx
+    ├── index.html
+    ├── tailwind.config.js
+    ├── vite.config.js
+    └── package.json
+</code></pre>
+<h3>13.2 Client Setup (React)</h3>
+<p>Initialized using Vite for fast HMR. Configured <code>vite.config.js</code> to proxy <code>/api</code> requests to the backend. Tailwind CSS is configured via <code>postcss</code> and injected into <code>index.css</code>.</p>
+<h3>13.3 Server Setup (Node.js)</h3>
+<p>Initialized using npm. Created an Express server listening on Port 5001. Configured CORS, JSON body parsing, and connected the route modules.</p>
+<p>⸻</p>
+<h2>14. Backend Development</h2>
+<h3>14.1 Controllers (Logic in Routes)</h3>
+<ul>
+<li><strong>Auth</strong>: Hashes passwords, issues JWTs.</li>
+<li><strong>Matching</strong>: Filters the <code>Skills</code> collection to find two-way overlaps.</li>
+</ul>
+<h3>14.2 Routes</h3>
+<ul>
+<li><code>/api/auth/*</code>: Authentication endpoints.</li>
+<li><code>/api/skills/*</code>: CRUD operations for skills.</li>
+<li><code>/api/matches/*</code>: Read-only endpoint for matches.</li>
+<li><code>/api/connections/*</code>: Endpoints for managing connection state.</li>
+</ul>
+<h3>14.3 Middleware</h3>
+<ul>
+<li><code>authMiddleware.js</code>: Intercepts requests, extracts the JWT from the <code>Authorization: Bearer &lt;token&gt;</code> header, verifies it, and attaches the <code>req.user</code> object for downstream routes.</li>
+</ul>
+<p>⸻</p>
+<h2>15. Database Development</h2>
+<h3>15.1 MongoDB Configuration</h3>
+<p>Using Mongoose to connect to MongoDB. For local development and demonstration, it utilizes <code>mongodb-memory-server</code> if no explicit <code>MONGO_URI</code> is provided, ensuring zero-configuration startup.</p>
+<h3>15.2 Database Connection</h3>
+<p>Established in <code>config/db.js</code> using <code>mongoose.connect()</code>.</p>
+<h3>15.3 Schemas and Models</h3>
+<ul>
+<li>Defined strict types (Strings, ObjectIds).</li>
+<li>Implemented Enums for specific fields (e.g., <code>type: [&#39;teach&#39;, &#39;learn&#39;]</code>, <code>status: [&#39;pending&#39;, &#39;accepted&#39;, &#39;rejected&#39;]</code>).</li>
+</ul>
+<p>⸻</p>
+<h2>16. Frontend Development</h2>
+<h3>16.1 Admin Panel</h3>
+<p><em>(To be developed in Phase 2)</em></p>
+<h3>16.2 User Panel</h3>
+<p>A responsive, authenticated zone wrapped by <code>AuthContext</code>. Users can navigate seamlessly between Dashboard, Skills management, and Matches.</p>
+<h3>16.3 Components</h3>
+<ul>
+<li><code>Navbar</code>: Persistent navigation with active route highlighting.</li>
+<li><code>AuthContext</code>: A React Context Provider that stores the JWT in <code>localStorage</code>, manages the global user state, and attaches the Axios authorization header globally.</li>
+</ul>
+<p>⸻</p>
+<h2>17. Output Screenshots</h2>
+<p><em>(Note: Replace these placeholders with actual screenshots from your running application)</em></p>
+<ul>
+<li><strong>Landing Page / Login Page</strong>: Screenshot of the authentication form.</li>
+<li><strong>Dashboard</strong>: Screenshot showing active connections and incoming requests.</li>
+<li><strong>User Pages</strong>: Screenshot of the &quot;Add Skills&quot; interface.</li>
+<li><strong>Feature Pages</strong>: Screenshot of the &quot;Find Matches&quot; page showing the profile cards.</li>
+</ul>
+<p>⸻</p>
+<h2>18. Demo Video Link</h2>
+<p><a href="/Users/icey/.gemini/antigravity/brain/7653b1b4-b67e-4b86-87c5-efb1ca0eb9d3/demo_after_db_fix_1777263214768.webp">Watch the Application Demo</a></p>
+<p>⸻</p>
+<h2>19. Code Repository Link</h2>
+<p>The code is located in your local directory:
+<code>/Users/icey/Desktop/skill swap platform</code></p>
+</body></html>
